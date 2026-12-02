@@ -105,11 +105,11 @@ proxy-providers:
       timeout: 3000
       expected-status: 204
 
-  Panstar:
+  Oracle:
     type: http
-    url: "__CF_SECRET_PANSTAR_SUB_URL__"
+    url: "__CF_SECRET_ORACLE_SUB_URL__"
     interval: 86400
-    path: ./PANSTAR.yaml
+    path: ./Oracle.yaml
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -227,7 +227,7 @@ proxy-groups:
     proxies:
       - 🚀Jtti-JP
       - 🚀瓦工-Osaka
-      - 🚀PANSTAR-JP
+      - 🚀Oracle备用
 
   - name: 🚀Jtti-JP
     type: select
@@ -239,10 +239,10 @@ proxy-groups:
     use:
       - BWG_JP
 
-  - name: 🚀PANSTAR-JP
+  - name: 🚀Oracle备用
     type: select
     use:
-      - Panstar
+      - Oracle
 
 
   - name: 国外网站
@@ -252,7 +252,7 @@ proxy-groups:
       - 全局机场
       - 🚀Jtti-JP
       - 🚀瓦工-Osaka
-      - 🚀PANSTAR-JP
+      - 🚀Oracle备用
       - DIRECT
 
 
