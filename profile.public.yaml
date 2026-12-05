@@ -340,7 +340,7 @@ proxy-groups:
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Cloudflare.png
     proxies:
-      *C
+      *G
 
   - name: 自定义规则
     type: select
