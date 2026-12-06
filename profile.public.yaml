@@ -225,8 +225,18 @@ proxy-groups:
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Rocket.png
     proxies:
-      - 🚀Jtti-JP
+      - ♻️自动故障转移
       - 🚀瓦工-Osaka
+      - 🚀Jtti-JP
+      - 🚀Oracle备用
+
+  - name: ♻️自动故障转移
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 120
+    proxies:
+      - 🚀瓦工-Osaka
+      - 🚀Jtti-JP
       - 🚀Oracle备用
 
   - name: 🚀Jtti-JP
