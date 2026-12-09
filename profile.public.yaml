@@ -507,7 +507,7 @@ rule-providers:
   # path: ./ruleset/Advertising_Domain.yaml
 
 rules:
-    - PROCESS-PATH,/Users/ak1kaze/Desktop/yx/yx,DIRECT
+    #- PROCESS-PATH,/Users/ak1kaze/Desktop/yx/yx,DIRECT
     # 核心优化：强制阿里系应用放弃 QUIC (UDP 443)，瞬间回退 TCP 解决转圈慢的问题
     - AND,((NETWORK,UDP),(DST-PORT,443),(GEOSITE,alibaba)),REJECT
     # Google / YouTube 禁用 QUIC，让浏览器回退 TCP
@@ -516,13 +516,14 @@ rules:
 
     - RULE-SET,AppleAPN,苹果APN,no-resolve
     - GEOSITE,apple-cn,苹果服务
+    
     # 泄漏测试站点强制走代理，避免 geosite 误判为国内直连
     - DOMAIN-SUFFIX,browserleaks.com,国外网站
     - DOMAIN-SUFFIX,browserleaks.org,国外网站
     - DOMAIN-SUFFIX,browserleaks.net,国外网站
     - DOMAIN-SUFFIX,dnsleaktest.com,国外网站
     - DOMAIN-SUFFIX,ipleak.net,国外网站
-
+    
     - GEOSITE,private,DIRECT
 
     # 核心优化：阿里系服务直连 (替代原本冗长的 DOMAIN-SUFFIX，涵盖更全)
@@ -584,6 +585,7 @@ rules:
     - DOMAIN-SUFFIX,公司,国内直连
     - DOMAIN-SUFFIX,网络,国内直连
 
+    #群晖NAS 检查DDNS走直连
     - DOMAIN,checkip.synology.com,DIRECT
     - DOMAIN,ddns.synology.com,DIRECT
     - DOMAIN,checkin.synology.com,DIRECT
@@ -607,6 +609,7 @@ rules:
     - RULE-SET,Discord,Discord
     - RULE-SET,Global,国外网站
     - RULE-SET,China,国内直连
+    
     # 国内与国外保底分流规则
     - GEOSITE,cn,DIRECT
     - GEOSITE,geolocation-cn,DIRECT
