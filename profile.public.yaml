@@ -381,14 +381,6 @@ proxy-groups:
 
 rule-providers:
 
-  Apple:
-    type: http
-    behavior: domain
-    format: text
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Apple/Apple_Domain_For_Clash.txt"
-    path: ./ruleset/Apple_All.txt
-    interval: 86400
-
   AppleAPN:
     behavior: classical
     format: text
@@ -436,13 +428,13 @@ rule-providers:
     path: ./ruleset/OpenAi.txt
     interval: 86400
 
-  Telegram:
-    type: http
-    behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Telegram/Telegram.list"
-    path: ./ruleset/Telegram.txt
-    interval: 86400
+  #Telegram:
+  #  type: http
+  #  behavior: classical
+  #  format: text
+  #  url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Telegram/Telegram.list"
+  #  path: ./ruleset/Telegram.txt
+  #  interval: 86400
 
   Spotify:
     type: http
@@ -452,30 +444,13 @@ rule-providers:
     path: ./ruleset/Spotify.txt
     interval: 86400
 
-  Twitter:
-    type: http
-    behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Twitter/Twitter.list"
-    path: ./ruleset/Twitter.txt
-    interval: 86400
-
-  YouTube:
-    type: http
-    behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list"
-    path: ./ruleset/YouTube.txt
-    interval: 86400
-
-  Google:
-    type: http
-    behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Google/Google.list"
-    path: ./ruleset/Google.txt
-    interval: 86400
-
+  #Twitter:
+  #  type: http
+  #  behavior: classical
+  #  format: text
+  #  url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Twitter/Twitter.list"
+  #  path: ./ruleset/Twitter.txt
+  #  interval: 86400
 
   BiliBili:
     type: http
@@ -553,7 +528,7 @@ rules:
     #- AND,((NETWORK,UDP),(DST-PORT,443),(GEOSITE,youtube)),REJECT
 
     - RULE-SET,AppleAPN,苹果APN,no-resolve
-    - RULE-SET,Apple,苹果服务
+    - GEOSITE,apple-cn,苹果服务
     - RULE-SET,CloudFalre,CloudFalre
     # 泄漏测试站点强制走代理，避免 geosite 误判为国内直连
     - DOMAIN-SUFFIX,browserleaks.com,国外网站
@@ -637,13 +612,13 @@ rules:
     - RULE-SET,Game,游戏平台
     - RULE-SET,GameDownload,游戏下载
     - RULE-SET,GameDownloadCN,游戏下载
-    - RULE-SET,BiliBili,哔哩哔哩    
-    - RULE-SET,Telegram,电报消息
+    - RULE-SET,BiliBili,哔哩哔哩
+    - GEOIP,telegram,电报消息
     - RULE-SET,Spotify,Spotify
     - RULE-SET,OpenAi,AI服务
-    - RULE-SET,Twitter,Twitter
-    - RULE-SET,YouTube,YouTube
-    - RULE-SET,Google,谷歌服务
+    - GEOSITE,twitter,Twitter
+    #- RULE-SET,YouTube,YouTube
+    #- RULE-SET,Google,谷歌服务
     - RULE-SET,Discord,Discord
     - RULE-SET,Global,国外网站
     - RULE-SET,China,国内直连
