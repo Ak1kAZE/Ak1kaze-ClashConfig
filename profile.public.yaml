@@ -599,7 +599,6 @@ rules:
     - RULE-SET,GameDownload,游戏下载
     - RULE-SET,GameDownloadCN,游戏下载
     - RULE-SET,BiliBili,哔哩哔哩
-    - GEOIP,telegram,电报消息
     - RULE-SET,Spotify,Spotify
     - RULE-SET,OpenAi,AI服务
     - GEOSITE,twitter,Twitter
