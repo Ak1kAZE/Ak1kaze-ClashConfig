@@ -254,6 +254,12 @@ proxy-groups:
     use:
       - Oracle
 
+  - name: ⚠️UDP协议
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Rocket.png
+    proxies:
+      - BWG_JP
+      - JTTI
 
   - name: 国外网站
     type: select
