@@ -256,6 +256,8 @@ proxy-groups:
 
   - name: ⚠️UDP协议
     type: select
+    proxies:
+      - DIRECT
     use:
       - BWG_JP
       - JTTI
