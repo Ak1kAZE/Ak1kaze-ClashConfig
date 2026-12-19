@@ -609,20 +609,16 @@ rules:
     - RULE-SET,Spotify,Spotify
     - RULE-SET,OpenAi,AI服务
     - GEOSITE,twitter,Twitter
-    #- RULE-SET,YouTube,YouTube
-    #- RULE-SET,Google,谷歌服务
     - RULE-SET,Discord,Discord
-    - RULE-SET,Global,国外网站
-    - RULE-SET,China,国内直连
-    
     # 国内与国外保底分流规则
+    - RULE-SET,China,国内直连
     - GEOSITE,cn,DIRECT
     - GEOSITE,geolocation-cn,DIRECT
     - GEOIP,CN,DIRECT,no-resolve
 
     - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
-
     - NETWORK,UDP,⚠️UDP协议
-    
+
+    - RULE-SET,Global,国外网站
     - GEOSITE,geolocation-!cn,漏网之鱼
     - MATCH,漏网之鱼
