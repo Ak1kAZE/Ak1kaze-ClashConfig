@@ -302,6 +302,12 @@ proxy-groups:
     proxies:
       *G
 
+  - name: 金融服务
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/PayPal.png
+    proxies:
+      *G
+
   - name: 电报消息
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Telegram.png
@@ -424,13 +430,69 @@ rule-providers:
     path: ./ruleset/GameDownloadCN.txt
     interval: 86400
 
-  OpenAi:
+  hrules-network-test:
     type: http
     behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/OpenAI/OpenAI.list"
-    path: ./ruleset/OpenAi.txt
-    interval: 86400
+    format: yaml
+    url: "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/network_test.yaml"
+    path: ./ruleset/hrules-network-test.yaml
+    interval: 21600
+
+  hrules-sensitive-ai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/sensitive_ai.yaml"
+    path: ./ruleset/hrules-sensitive-ai.yaml
+    interval: 21600
+
+  hrules-general-ai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/general_ai.yaml"
+    path: ./ruleset/hrules-general-ai.yaml
+    interval: 21600
+
+  hrules-apple-intelligence-route:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/apple_intelligence_route.yaml"
+    path: ./ruleset/hrules-apple-intelligence-route.yaml
+    interval: 21600
+
+  hrules-crypto-account:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/crypto_account.yaml"
+    path: ./ruleset/hrules-crypto-account.yaml
+    interval: 21600
+
+  hrules-us-banking-account:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/us_banking_account.yaml"
+    path: ./ruleset/hrules-us-banking-account.yaml
+    interval: 21600
+
+  hrules-brokerage-account:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/brokerage_account.yaml"
+    path: ./ruleset/hrules-brokerage-account.yaml
+    interval: 21600
+
+  hrules-financial-account:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/financial_account.yaml"
+    path: ./ruleset/hrules-financial-account.yaml
+    interval: 21600
 
   #Telegram:
   #  type: http
@@ -520,14 +582,13 @@ rules:
     #- PROCESS-PATH,/Users/ak1kaze/Desktop/yx/yx,DIRECT
 
     - RULE-SET,AppleAPN,苹果APN,no-resolve
+    - RULE-SET,hrules-apple-intelligence-route,AI服务
     - GEOSITE,apple-cn,苹果服务
     
-    # 泄漏测试站点强制走代理，避免 geosite 误判为国内直连
-    - DOMAIN-SUFFIX,browserleaks.com,国外网站
+    # 泄漏与 IP 检测站点强制走代理，避免 geosite 误判为国内直连
+    - RULE-SET,hrules-network-test,国外网站
     - DOMAIN-SUFFIX,browserleaks.org,国外网站
     - DOMAIN-SUFFIX,browserleaks.net,国外网站
-    - DOMAIN-SUFFIX,dnsleaktest.com,国外网站
-    - DOMAIN-SUFFIX,ipleak.net,国外网站
     
     - GEOSITE,private,DIRECT
 
@@ -560,11 +621,11 @@ rules:
     - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
     - IP-CIDR,240.0.0.0/4,DIRECT,no-resolve
 
-    # 代理规则 (AI 品牌与 Google 核心服务)
-    - DOMAIN-SUFFIX,openai.com,AI服务
-    - DOMAIN-SUFFIX,chatgpt.com,AI服务
-    - DOMAIN-SUFFIX,anthropic.com,AI服务
-    - DOMAIN-SUFFIX,claude.ai,AI服务
+    # 代理规则 (AI 服务，置于 Google/GitHub/Twitter 之前避免截胡)
+    - RULE-SET,hrules-sensitive-ai,AI服务
+    - RULE-SET,hrules-general-ai,AI服务
+
+    # Google 核心服务
     - DOMAIN-SUFFIX,google.com,谷歌服务
     - DOMAIN-SUFFIX,googleapis.com,谷歌服务
     - DOMAIN-SUFFIX,googleapis.cn,谷歌服务
@@ -576,6 +637,12 @@ rules:
     - DOMAIN-SUFFIX,ggpht.com,谷歌服务
     - DOMAIN-SUFFIX,android.com,谷歌服务
     - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,谷歌服务
+
+    # 金融服务 (置于 DOMAIN-SUFFIX,cn 之前避免 payoneer.com.cn 等被直连截断)
+    - RULE-SET,hrules-crypto-account,金融服务
+    - RULE-SET,hrules-us-banking-account,金融服务
+    - RULE-SET,hrules-brokerage-account,金融服务
+    - RULE-SET,hrules-financial-account,金融服务
 
     # 基础规则集匹配
     - GEOSITE,youtube,YouTube    
@@ -607,7 +674,6 @@ rules:
     - RULE-SET,GameDownloadCN,游戏下载
     - RULE-SET,BiliBili,哔哩哔哩
     - RULE-SET,Spotify,Spotify
-    - RULE-SET,OpenAi,AI服务
     - GEOSITE,twitter,Twitter
     - RULE-SET,Discord,Discord
     # 国内与国外保底分流规则
