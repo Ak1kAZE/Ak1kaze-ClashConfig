@@ -283,11 +283,12 @@ proxy-groups:
 
   - name: ⚠️UDP协议
     type: select
-    proxies:
-      - DIRECT
     use:
       - BWG_JP
       - JTTI
+    proxies:
+      - 全局机场
+      - DIRECT
     filter: "(?i)hysteria|hy2"
 
 
