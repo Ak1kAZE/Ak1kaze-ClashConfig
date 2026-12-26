@@ -282,13 +282,22 @@ proxy-groups:
       - Oracle
 
   - name: ⚠️UDP协议
-    type: select
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 120
+    proxies:
+      - ♻️Hysteria故障转移
+      - 全局机场
+      - DIRECT
+
+  - name: ♻️Hysteria故障转移
+    type: fallback
+    hidden: true
+    url: https://www.gstatic.com/generate_204
+    interval: 60
     use:
       - BWG_JP
       - JTTI
-    proxies:
-      - 全局机场
-      - DIRECT
     filter: "(?i)hysteria|hy2"
 
 
